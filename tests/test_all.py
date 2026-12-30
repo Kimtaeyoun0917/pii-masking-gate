@@ -11,6 +11,11 @@ import tempfile
 import zipfile
 from pathlib import Path
 
+# 윈도우 러너 콘솔(cp1252 등)에서 한글 출력이 깨져 죽지 않게 UTF-8 고정
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from pii_gate.detectors import find_matches, mask_text, scan_text

@@ -21,6 +21,10 @@ APP_NAME = "개인정보 마스킹 게이트"
 # ---------------------------------------------------------------------- CLI
 
 def run_cli(argv: list[str]) -> int:
+    # 윈도우 콘솔 코드페이지와 무관하게 한글 출력이 깨지지 않게 UTF-8 고정
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     if len(argv) < 2 or argv[0] not in ("scan", "mask"):
         print(__doc__)
         return 2
